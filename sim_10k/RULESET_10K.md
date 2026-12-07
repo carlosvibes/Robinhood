@@ -25,8 +25,11 @@ bar. The backtest + paper track measure whether that hypothesis holds and roughl
 
 What $10k does **not** change:
 - The entry-quality bar (clean, non-extended, confirmed) and **RR ≥ 1.5 HARD** — unchanged.
-- **PDT still binds.** $10k < $25k, so the **3-day-trades-per-rolling-5** rule still applies. (Only
-  >$25k removes PDT. This is a real cap on intraday frequency even at $10k.)
+- ~~**PDT still binds.**~~ **UPDATED 2026-12-07: PDT no longer binds.** The federal $25k Pattern Day
+  Trader rule was eliminated effective 2026-06-04 (FINRA Rule 4210 amendment) and removed from our live
+  rails 2026-12-07. There is no 3-day-trades-per-5 cap. (Residual: a broker may impose house limits
+  during the phase-in through 2027-10-20 — watch `review_equity_order` `order_checks`.) The sim's
+  uncapped scenario is therefore the realistic one.
 - No 0DTE. Ever. (Standing ban, not a capital gate.)
 - Flat intraday day-trades by 15:50 ET.
 
@@ -44,7 +47,7 @@ What $10k does **not** change:
 | Max concurrent option positions | 1 | **2–3** | |
 | Max concurrent swings | 3 | **4–5** | |
 | Cash reserve (floor) | ≥ ~$200 | **≥ ~$2,500 (25%)** | |
-| PDT | 3/5 | **3/5 (STILL binds, <$25k)** | unchanged |
+| PDT | ~~3/5~~ none | **none (rule eliminated 2026-06-04)** | no day-trade count cap; watch broker alerts |
 | Universe price ceiling | ~$125 whole-share | **none (sizing-bound only)** | NVDA/MSFT/META/AVGO/etc. now affordable |
 
 Position sizing is **risk-first**: shares = floor( risk$ / (entry − stop) ), then capped by max notional

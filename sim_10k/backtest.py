@@ -13,7 +13,8 @@ Models:
           (Phase-2 SIM-ONLY. Put-equivalent P&L also estimated.)
 Rails : RR>=1.5 hard, risk 0.75% (B) / 1.5% (A+), notional cap 25%/40%, reserve 25%,
         flat by close (intraday day-trades), slippage 5bps.
-PDT   : <=3 day-trades per rolling 5 trading days (binds at $10k since <$25k).
+PDT   : harness computes both scenarios. NOTE the federal $25k PDT rule was ELIMINATED 2026-06-04,
+        so the pdt_on=False (uncapped) run is the realistic headline; pdt_on=True kept as reference.
 
 Caveats (see RULESET_10K.md §5): discretionary rules codified mechanically; 30-min
 resolution not tick-faithful; VWAP computed from 30-min typical price; options estimated.

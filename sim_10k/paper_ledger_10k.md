@@ -15,7 +15,8 @@ evidence base for any future capital / Phase-2 decision.
 ## Method
 - Logged **once per day at the EOD close** (folded into the EOD routine).
 - Starting paper equity: **$10,000.00** (as of 2026-12-07).
-- Same entry-quality bar, RR≥1.5, scale-half+trail, flat-by-close, PDT 3/5, reserve 25% as the $10k spec.
+- Same entry-quality bar, RR≥1.5, scale-half+trail, flat-by-close, reserve 25% as the $10k spec.
+  (No PDT cap — federal rule eliminated 2026-06-04; removed from live rails 2026-12-07.)
 - Legal-vs-sim tagged on every entry: `LONG`/`PUT` = live-legal expression; `SHORT`/`SPREAD` = SIM-ONLY.
 - Paper P&L is marked honestly (equity moves are exact for stock legs; option legs flagged as estimates).
 
