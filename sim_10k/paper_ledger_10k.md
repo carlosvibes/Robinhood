@@ -24,6 +24,7 @@ evidence base for any future capital / Phase-2 decision.
 | As of | Paper equity | Δ day | Cumulative |
 |---|---|---|---|
 | 2026-12-07 (open) | $10,000.00 | — | — |
+| 2026-12-07 (close) | $10,000.00 | $0.00 (no trade) | +0.00% |
 
 ---
 
@@ -32,6 +33,9 @@ evidence base for any future capital / Phase-2 decision.
 ### 2026-12-07 (Mon) — track opened
 Regime (live read, carried over): risk-off tech-led continuation, day 2; SPY/QQQ/IWM all < VWAP most of
 the session, persistent grind lower (QQQ ~−1.7%), no clean bounce-to-VWAP-failure to fade.
-$10k engine read (to be finalized at EOD): legal side (long / put) = likely no-trade, same as live (no
-bounce-fail trigger; extended-down = no chase). Sim-only short side = watch a leader's VWAP-fail.
-**Full 2026-12-07 paper entry + P&L to be written at the EOD close.**
+**FINALIZED at EOD — 2026-12-07 paper result: NO TRADE. Paper equity unchanged $10,000.00.**
+Verified against today's 30-min leader data run through the harness logic:
+- **Regime:** SPY & QQQ both < session VWAP essentially all day (risk-off). → **no coincident long confirm**, so every long is gated out — including META (+1.8% off its open, strong intraday) and NVDA/AVGO (recovered green intraday): the regime gate correctly blocks countertrend longs into a risk-off index tape.
+- **Short / put side (incl. SIM-ONLY equity short):** no clean trigger. The strong mega-caps were *recovering/reclaiming* intraday (the opposite of a bounce-to-VWAP-failure); the genuine laggards (COST, WMT, GOOGL, UBER) were *one-way grinds* below VWAP with no bounce back to VWAP to fade (and shorting a grind = the no-chase lesson). No non-extended bounce-to-VWAP-FAIL presented on any leader.
+- **Net:** the wider $10k universe added nothing today — a divergent, un-boardable tape where no leader offered a clean non-extended setup. Honest data point: the $10k engine is not a trade-every-day machine; it stands down on genuinely un-boardable days just like the live engine did (live $500 also = no trade).
+- **Legal (long/put): no-trade. SIM-only (short/spread): no-trade.** Same outcome as the live account today.
