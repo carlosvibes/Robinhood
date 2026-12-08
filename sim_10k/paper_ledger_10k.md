@@ -25,6 +25,7 @@ evidence base for any future capital / Phase-2 decision.
 |---|---|---|---|
 | 2026-12-07 (open) | $10,000.00 | — | — |
 | 2026-12-07 (close) | $10,000.00 | $0.00 (no trade) | +0.00% |
+| 2026-12-08 (close) | ~$10,018.50 | ~+$18.50 (MSFT long, est.) | ~+0.19% |
 
 ---
 
@@ -39,3 +40,16 @@ Verified against today's 30-min leader data run through the harness logic:
 - **Short / put side (incl. SIM-ONLY equity short):** no clean trigger. The strong mega-caps were *recovering/reclaiming* intraday (the opposite of a bounce-to-VWAP-failure); the genuine laggards (COST, WMT, GOOGL, UBER) were *one-way grinds* below VWAP with no bounce back to VWAP to fade (and shorting a grind = the no-chase lesson). No non-extended bounce-to-VWAP-FAIL presented on any leader.
 - **Net:** the wider $10k universe added nothing today — a divergent, un-boardable tape where no leader offered a clean non-extended setup. Honest data point: the $10k engine is not a trade-every-day machine; it stands down on genuinely un-boardable days just like the live engine did (live $500 also = no trade).
 - **Legal (long/put): no-trade. SIM-only (short/spread): no-trade.** Same outcome as the live account today.
+
+### 2026-12-08 (Tue) — $10k engine: 1 paper long (MSFT), ~+$18.50 est. | live $500: 0 trades
+Green up-day via a whippy 3-flip chop (open pop -> dead-cat fade -> 2nd VWAP reclaim ~12:30 ET that held into the close). Ran today's 30-min leader data through the harness long-trigger (sim_10k/backtest.py logic), session VWAP computed from the 30-min bars.
+- **Regime / long window:** SPY+QQQ were <VWAP in the morning (dead-cat), reclaimed ~12:30 ET (17:30Z) and held >VWAP into the close -> long-regime confirmed for the afternoon.
+- **Trigger ~12:30 ET (17:30Z bar):** a valid pullback-to-rising-VWAP tag-and-turn fired (prior bar tagged near rising VWAP, confirming bar closed above prior-bar high, SPY+QQQ coincident >VWAP). It fired on BOTH:
+  - **QQQ (fractional — the ONLY $500-affordable expression):** entry ~649.45; QQQ then chopped 649.4->650.6->closed 649.96 = **~BREAKEVEN**. (Matches the live discretionary pass — correctly judged low-conviction chop.)
+  - **MSFT (whole-share leader ~$472 — PRICED OUT of the $500 account, tradeable at $10k):** entry ~472.55, stop ~469.35 (min of prior-bar low / VWAP; ~$3.20 risk/sh). Ran to HOD ~477.45; scale half at +1R (~475.75) then trail; 2nd half exit ~476.76 (close, flat-by-15:50). Blended ~+$3.70/sh.
+  - **Sizing @ $10k:** 0.75% risk = $75 but NOTIONAL-capped at 25% ($2,500) -> 5 sh MSFT ($2,363). 5 sh x ~+$3.70 = **~+$18.50** (+0.19% on $10k). (Risk was only ~$16/0.16% because the $472 price notional-caps share count — honest: even $10k holds just 5 sh of a $472 name at 25%.)
+- **Legal vs sim:** both legs are **LONG = live-legal** (no shorts/spreads today). The live $500 account's only legal+affordable expression (QQQ fractional) was ~breakeven; the entire uplift came from the **priced-out leader MSFT**.
+- **KEY LESSON (day 2):** today's $10k edge was **leader selection from the wider universe** — same trigger, same time, but the $10k engine rides MSFT (trended clean to HOD) while the $500 account is stuck with the index proxy that chopped. Concrete instance of "capital widens the affordable universe, not the per-trade edge bar."
+- **Caveats:** 30-min resolution (not tick-faithful); session VWAP from 30-min typical price; notional-capped sizing; ~+$18.50 is an estimate, not a fill. No shorts/spreads triggered (risk-off side N/A on a green day).
+
+Running paper P&L: **+$18.50 / +0.19%** over 2 sessions (12/07 flat, 12/08 +$18.50). Live $500 engine over the same 2 days: 0 trades, $0.
