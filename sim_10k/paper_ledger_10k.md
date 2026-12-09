@@ -26,6 +26,7 @@ evidence base for any future capital / Phase-2 decision.
 | 2026-12-07 (open) | $10,000.00 | — | — |
 | 2026-12-07 (close) | $10,000.00 | $0.00 (no trade) | +0.00% |
 | 2026-12-08 (close) | ~$10,018.50 | ~+$18.50 (MSFT long, est.) | ~+0.19% |
+| 2026-12-09 (close) | ~$10,039.86 | ~+$21.36 (AAPL+META SIM shorts, stock-leg) | ~+0.40% |
 
 ---
 
@@ -52,4 +53,16 @@ Green up-day via a whippy 3-flip chop (open pop -> dead-cat fade -> 2nd VWAP rec
 - **KEY LESSON (day 2):** today's $10k edge was **leader selection from the wider universe** — same trigger, same time, but the $10k engine rides MSFT (trended clean to HOD) while the $500 account is stuck with the index proxy that chopped. Concrete instance of "capital widens the affordable universe, not the per-trade edge bar."
 - **Caveats:** 30-min resolution (not tick-faithful); session VWAP from 30-min typical price; notional-capped sizing; ~+$18.50 is an estimate, not a fill. No shorts/spreads triggered (risk-off side N/A on a green day).
 
-Running paper P&L: **+$18.50 / +0.19%** over 2 sessions (12/07 flat, 12/08 +$18.50). Live $500 engine over the same 2 days: 0 trades, $0.
+### 2026-12-09 (Wed) — $10k engine: 2 paper SIM-ONLY shorts (AAPL, META), +$21.36 stock-leg | live $500: 0 trades
+Failed-green / distribution day: strong green open that lost VWAP by ~11:51 ET and broke down into the close. Ran today's 30-min leader data through the harness trigger logic (`sim_10k/backtest.py`: `session_vwap` + `long_triggers`/`short_triggers`), session VWAP from the 30-min bars. Prior closes (12/08 official) supplied for the non-extended / A+ checks.
+- **Regime:** of the 12 coincident 30-min bars, **1 long / 8 short / 3 mixed** (SPY & QQQ both < their session VWAP from the 2nd bar onward). `day_long = 1 < 3` → **LONGS DISABLED**; `day_short = 8 ≥ 3` → short side active. Correct for a risk-off fade.
+- **Triggers:** 7 leaders fired a clean bounce-to-VWAP-fail short (AAPL, META, AMZN, GOOGL, UBER @ idx4; NVDA idx6; AMD idx9) — all RR 2.0, none A+ (no single leader was both ≥1.5% red *and* tight to VWAP at the entry bar). Engine took the **top 2 uncapped** (no-PDT, max 2/day; all tied on quality → first two chronologically/stably ranked):
+  - **AAPL SHORT (SIM-ONLY) 7 sh @ ~350.94**, stop ~352.91, target ~347.01 (RR 2.0). Rolled over off the VWAP retest, +1.10R, held to the close exit → **+$15.18** stock-leg.
+  - **META SHORT (SIM-ONLY) 3 sh @ ~645.50**, stop ~655.05, target ~626.38 (RR 2.0). +0.22R, held to the close exit → **+$6.19** stock-leg.
+  - **Sizing @ ~$10,018:** 0.75% risk (~$75) each; share counts notional/risk-capped (META's ~$9.55 stop distance caps it to 3 sh).
+- **STOCK-LEG day P&L: +$21.36.** Put-equivalent estimates came out **negative** (AAPL −$36, META −$143) under the harness's crude premium (3.5% spot) / theta (−10%) / 0.40-delta model — the move/delta didn't cover the modeled premium+theta over a half-day hold. Flagged **ESTIMATE-ONLY, not counted** in the equity (the option-premium model is the known-unreliable part of the harness; stock-leg P&L is the clean figure).
+- **Legal vs sim:** **both legs are SHORT = SIM-ONLY (Phase-2, gated OFF live).** The live $500 account ran **zero** trades (equity shorting not permitted, and no clean affordable long/put presented) — which was correct. The paper engine's +$21.36 came **entirely** from the short side the live account cannot touch.
+- **KEY LESSON (day 3):** unlike 12/08 (where the edge was *leader selection*, a live-legal long), today's entire paper edge is the **SIM-ONLY short side**. On a risk-off fade the live long-only/$500 engine has no legal expression, so its flat day and the paper engine's gain are *both* right — the gap is precisely the **Phase-2 short-side capability** the live account doesn't have yet. This is the cleanest data point so far for "what shorting would add," and also the honest caveat: that upside is unavailable live until Phase-2 opens.
+- **Caveats:** 30-min resolution (not tick-faithful); SIM-ONLY shorts are not live-legal; option legs estimate-only and here *negative*; 5bps slippage modeled, nothing further; session VWAP from 30-min typical price.
+
+Running paper P&L: **+$39.86 / +0.40%** over 3 sessions (12/07 flat, 12/08 +$18.50 long, 12/09 +$21.36 SIM shorts). Live $500 engine over the same 3 days: 0 trades, $0. Note: **all of the paper track's gains so far split as $18.50 live-legal (long) + $21.36 SIM-only (short)** — roughly half the paper edge to date is not available to the live account until Phase-2.
