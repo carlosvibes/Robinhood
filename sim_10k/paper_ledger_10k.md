@@ -27,6 +27,7 @@ evidence base for any future capital / Phase-2 decision.
 | 2026-12-07 (close) | $10,000.00 | $0.00 (no trade) | +0.00% |
 | 2026-12-08 (close) | ~$10,018.50 | ~+$18.50 (MSFT long, est.) | ~+0.19% |
 | 2026-12-09 (close) | ~$10,039.86 | ~+$21.36 (AAPL+META SIM shorts, stock-leg) | ~+0.40% |
+| 2026-12-10 (close) | ~$10,128.99 | ~+$89.13 (AAPL+MSFT SIM shorts, stock-leg) | ~+1.29% |
 
 ---
 
@@ -66,3 +67,16 @@ Failed-green / distribution day: strong green open that lost VWAP by ~11:51 ET a
 - **Caveats:** 30-min resolution (not tick-faithful); SIM-ONLY shorts are not live-legal; option legs estimate-only and here *negative*; 5bps slippage modeled, nothing further; session VWAP from 30-min typical price.
 
 Running paper P&L: **+$39.86 / +0.40%** over 3 sessions (12/07 flat, 12/08 +$18.50 long, 12/09 +$21.36 SIM shorts). Live $500 engine over the same 3 days: 0 trades, $0. Note: **all of the paper track's gains so far split as $18.50 live-legal (long) + $21.36 SIM-only (short)** — roughly half the paper edge to date is not available to the live account until Phase-2.
+
+### 2026-12-10 (Thu) — $10k engine: 2 paper SIM-ONLY shorts (AAPL, MSFT), +$89.13 stock-leg | live $500: 0 trades
+Broad risk-off ~−2.7% down day: mild-red open → brief divergent tech bounce that failed within the hour → clean one-way grind to the close. Ran today's 30-min leader data through the harness trigger logic (`sim_10k/backtest.py`: `session_vwap` + `long_triggers`/`short_triggers`); prior closes = 12/09 official.
+- **Regime:** of the 12 coincident 30-min bars, **1 long / 11 short / 0 mixed** — only the opening bar was green; SPY & QQQ were both <VWAP from the 2nd bar straight to the close. `day_long = 1 < 3` → **LONGS DISABLED**; `day_short = 11` → short side active. The cleanest, most sustained risk-off read of the track so far.
+- **Triggers:** 5 leaders fired a bounce-to-VWAP-fail short at idx2 (the ~10:30 ET bar, after the early green failed): AAPL, MSFT, AMZN, GOOGL, UBER — all RR 2.0; **AAPL flagged A+** (≥1.5% red from prior close *and* tight to VWAP at entry). Engine took the **top 2 uncapped** (no-PDT, max 2/day, A+ ranked first):
+  - **AAPL SHORT (SIM-ONLY) 11 sh @ ~346.65** (A+ → 1.5% risk ~$150), stop ~351.33, target ~337.29 (RR 2.0). Rolled over, +1.02R, held to the close exit → **+$52.67** stock-leg.
+  - **MSFT SHORT (SIM-ONLY) 5 sh @ ~451.49**, stop ~459.22, +0.94R, trail exit → **+$36.47** stock-leg.
+- **STOCK-LEG day P&L: +$89.13** (largest of the track). Put-equivalent estimates came out **positive** today (AAPL ≈ +$70, MSFT ≈ +$134) — the −2.7% move was large enough for the modeled delta gain to clear the premium+theta, the opposite of 12/09's smaller move. Still flagged **ESTIMATE-ONLY, not counted** in the equity (stock-leg is the clean figure).
+- **Legal vs sim:** **both legs are SHORT = SIM-ONLY (Phase-2, gated OFF live).** The live $500 account ran **zero** trades (shorting not permitted; no clean affordable long/put) — correct. The paper engine's +$89.13 is entirely the short side the live account can't touch.
+- **KEY LESSON (day 4):** this is the **biggest live-vs-paper gap of the track** (+$89 paper vs $0 live), and it is *entirely* the gated short side. A strong, sustained broad risk-off day is simultaneously the **best regime for the (unavailable) Phase-2 short side and the worst for the live long-only/$500 engine** — which is why the live flat day and the paper gain are both the right call. The track is now cleanly showing *where* the capital/Phase-2 value concentrates: risk-off days.
+- **Caveats:** 30-min resolution (not tick-faithful); SIM-ONLY shorts not live-legal; option legs estimate-only; 5bps slippage only; session VWAP from 30-min typical price.
+
+Running paper P&L: **+$128.99 / +1.29%** over 4 sessions (12/07 flat, 12/08 +$18.50 long, 12/09 +$21.36 SIM shorts, 12/10 +$89.13 SIM shorts). Live $500 engine over the same 4 days: 0 trades, $0. **Split to date: ~$18.50 live-legal (long) + ~$110.49 SIM-only (short)** — the majority (~86%) of the paper edge is the gated Phase-2 short side, concentrated on the two risk-off days.
