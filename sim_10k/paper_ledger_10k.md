@@ -28,6 +28,7 @@ evidence base for any future capital / Phase-2 decision.
 | 2026-12-08 (close) | ~$10,018.50 | ~+$18.50 (MSFT long, est.) | ~+0.19% |
 | 2026-12-09 (close) | ~$10,039.86 | ~+$21.36 (AAPL+META SIM shorts, stock-leg) | ~+0.40% |
 | 2026-12-10 (close) | ~$10,128.99 | ~+$89.13 (AAPL+MSFT SIM shorts, stock-leg) | ~+1.29% |
+| 2026-12-11 (close) | ~$10,085.79 | ~−$43.20 (MSFT+AMZN longs, LOSS) | ~+0.86% |
 
 ---
 
@@ -80,3 +81,15 @@ Broad risk-off ~−2.7% down day: mild-red open → brief divergent tech bounce 
 - **Caveats:** 30-min resolution (not tick-faithful); SIM-ONLY shorts not live-legal; option legs estimate-only; 5bps slippage only; session VWAP from 30-min typical price.
 
 Running paper P&L: **+$128.99 / +1.29%** over 4 sessions (12/07 flat, 12/08 +$18.50 long, 12/09 +$21.36 SIM shorts, 12/10 +$89.13 SIM shorts). Live $500 engine over the same 4 days: 0 trades, $0. **Split to date: ~$18.50 live-legal (long) + ~$110.49 SIM-only (short)** — the majority (~86%) of the paper edge is the gated Phase-2 short side, concentrated on the two risk-off days.
+
+### 2026-12-11 (Fri) — $10k engine: 2 paper longs (MSFT, AMZN), −$43.20 LOSS | live $500: 0 trades  [backfilled Mon 12/14]
+Tech-led green recovery day (QQQ closed +1.26%) after Thu's −2.9%. Broad VWAP reclaim ~10:50 ET, then a steady one-way grind up with no clean pullback until too late. Ran Fri's 30-min leader bars through the harness (`session_vwap` + `long_triggers`/`short_triggers`); prevcloses = Thu 12/10 official.
+- **Regime:** of 13 coincident 30-min bars, **9 long / 2 short / 2 mixed** → `day_long = 9 ≥ 3` → **LONG side active**, shorts off. A clean green-trend regime.
+- **Triggers:** 7 leaders fired a pullback-to-rising-VWAP long (MSFT, AMZN, GOOGL, PLTR @ idx2; NVDA idx3; AAPL, UBER idx6) — all RR 2.0, none A+. Engine took the **top 2 chronological** (idx2, uncapped 2/day): MSFT and AMZN.
+  - **MSFT long 5 sh @ ~442.30**, stop ~436.99, target ~452.92 (RR 2.0). Never hit +1R; faded and closed below entry → −0.46R → **−$12.21**.
+  - **AMZN long 9 sh @ ~255.66**, stop ~250.47, target ~266.04 (RR 2.0). Faded harder, close exit → −0.66R → **−$30.98**.
+- **STOCK-LEG day P&L: −$43.20** (first losing paper day). Both are **LONG = live-legal** expressions.
+- **KEY HONEST LESSON (day 5):** the paper engine is **not** a money machine. Its mechanical idx2 long entries bought the *early pop* on MSFT/AMZN, which chopped and faded, and it **missed the day's actual leaders** (META closed +5.8%, NVDA/AMD recovered hard) because it takes the first chronological triggers, not the strongest names. The live account's no-trade Friday **dodged** this −$43 loss. This tempers the live-vs-paper "gap": the long side is noisy and can lose; the measured edge so far sits in the (gated) short side on risk-off days.
+- **Caveats:** 30-min resolution; close-exit modeling; 5bps slippage only; the harness's leader-selection is chronological, not strength-ranked (a known limitation).
+
+Running paper P&L: **+$85.79 / +0.86%** over 5 sessions (12/07 flat, 12/08 +$18.50 long, 12/09 +$21.36 SIM short, 12/10 +$89.13 SIM short, 12/11 −$43.20 long). Live $500 engine over the same week: 0 trades, $0. **Split: live-legal LONG legs net ~−$24.70; SIM-only SHORT legs net +$110.49.** The entire positive edge to date is the gated short side on the two risk-off days; the live-legal long side is a net loser over the sample. (≈ +0.17%/day, not 1%/day — see the 12/11 weekly review in trade_ledger.md.)
