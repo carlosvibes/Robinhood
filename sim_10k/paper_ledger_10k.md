@@ -29,6 +29,7 @@ evidence base for any future capital / Phase-2 decision.
 | 2026-12-09 (close) | ~$10,039.86 | ~+$21.36 (AAPL+META SIM shorts, stock-leg) | ~+0.40% |
 | 2026-12-10 (close) | ~$10,128.99 | ~+$89.13 (AAPL+MSFT SIM shorts, stock-leg) | ~+1.29% |
 | 2026-12-11 (close) | ~$10,085.79 | ~−$43.20 (MSFT+AMZN longs, LOSS) | ~+0.86% |
+| 2026-12-14 (close) | ~$10,131.36 | ~+$45.57 (MSFT+AAPL SIM shorts) | ~+1.31% |
 
 ---
 
@@ -93,3 +94,15 @@ Tech-led green recovery day (QQQ closed +1.26%) after Thu's −2.9%. Broad VWAP 
 - **Caveats:** 30-min resolution; close-exit modeling; 5bps slippage only; the harness's leader-selection is chronological, not strength-ranked (a known limitation).
 
 Running paper P&L: **+$85.79 / +0.86%** over 5 sessions (12/07 flat, 12/08 +$18.50 long, 12/09 +$21.36 SIM short, 12/10 +$89.13 SIM short, 12/11 −$43.20 long). Live $500 engine over the same week: 0 trades, $0. **Split: live-legal LONG legs net ~−$24.70; SIM-only SHORT legs net +$110.49.** The entire positive edge to date is the gated short side on the two risk-off days; the live-legal long side is a net loser over the sample. (≈ +0.17%/day, not 1%/day — see the 12/11 weekly review in trade_ledger.md.)
+
+### 2026-12-14 (Mon) — $10k engine: 2 paper SIM-ONLY shorts (MSFT, AAPL), +$45.57 | live $500: 0 trades
+Bull-trap/failed-rally day: broad green open (QQQ +1.39% at 09:51) fully reversed to a red close near the lows (SPY −0.75%, QQQ −0.84%). Ran today's 30-min leaders through the harness; prevcloses = Fri 12/11 official.
+- **Regime:** 13 coincident 30-min bars = **2 long / 11 short / 0 mixed**. The green open produced only the first 2 bars as long — **below the `day_long ≥ 3` gate**, so the harness **correctly did NOT take a long** (it avoided the bull-trap that a naive long-chaser, or the live armed-long, would have been tempted by). `day_short = 11` → short side active once the reversal set in.
+- **Triggers:** 8 leaders fired a bounce-to-VWAP-fail short (MSFT, AAPL, META @ idx2 as the early reversal hit; NVDA/AMZN/GOOGL/PLTR/UBER @ idx4). All RR 2.0, none A+. Engine took the **top 2** (MSFT, AAPL):
+  - **MSFT SHORT 5 sh @ ~436.99**, +1.02R, trail exit → **+$21.59**
+  - **AAPL SHORT 7 sh @ ~336.94**, +0.97R, trail exit → **+$23.99**
+- **STOCK-LEG day P&L: +$45.57.** Both **SHORT = SIM-ONLY (Phase-2, gated OFF live).** The live account ran zero trades (long-only; the armed long correctly declined) — so the paper short gain is again the gated side.
+- **KEY (day 6):** the harness's `day_long ≥ 3` regime gate did its job — it sat out the bull-trap long (the same trap the live engine declined by hand) and only engaged the short side after the reversal confirmed. Reinforces that the measured edge is the short side on failed-rally / risk-off days, and that the long side's regime gate is protective, not additive, on a reversal day.
+- **Caveats:** 30-min resolution; SIM-only shorts not live-legal; option legs estimate-only (positive today, +$19 each); chronological (not strength-ranked) leader selection.
+
+Running paper P&L: **+$131.36 / +1.31%** over 6 sessions (12/07 flat, 12/08 +$18.50 long, 12/09 +$21.36 SIM short, 12/10 +$89.13 SIM short, 12/11 −$43.20 long, 12/14 +$45.57 SIM short). Live $500 engine over the same 6 days: 0 trades, $0. **Split: live-legal LONG legs net ~−$24.70; SIM-only SHORT legs net ~+$156.05.** Every dollar of positive edge is the gated Phase-2 short side; the live-legal long side remains a net loser over the sample.
